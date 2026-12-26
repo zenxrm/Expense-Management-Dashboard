@@ -85,7 +85,7 @@ export default function Dashboard() {
           <p className="text-sm text-slate-500">Click a slice to filter the table</p>
           <ResponsiveContainer width="100%" height={260}>
             <PieChart>
-              <Pie data={byCategory} dataKey="value" nameKey="name" innerRadius={50} outerRadius={85} paddingAngle={3} onClick={d => toggle(d.name)} label={({ percent }) => `${(percent * 100).toFixed(1)}%`}>
+              <Pie data={byCategory} dataKey="value" nameKey="name" innerRadius={50} outerRadius={85} paddingAngle={3} onClick={d => toggle(d.name)} label={({ percent }) => `${percent.toFixed(1)}%`}>
                 {byCategory.map(c => (
                   <Cell key={c.name} fill={c.color} cursor="pointer" opacity={!filters.category || filters.category === c.name ? 1 : 0.3} />
                 ))}
